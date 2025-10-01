@@ -33,69 +33,77 @@ Para determinar se está **OCORRENDO AGORA**, assume-se duração padrão de 2h 
 ## Diagrama de Classes (Mermaid)
 ```mermaid
 classDiagram
-    direction LR
-    class Main
-    Main --> MenuController
-    MenuController --> EventService
-    MenuController --> UserService
-    EventService --> EventRepository
-    EventService --> Event
-    MenuController --> Event
-    MenuController --> User
-    EventRepository --> Event
-    Event --> Category
-    class MenuController {
-      -EventService eventService
-      -UserService userService
-      +start()
-    }
-    class EventService {
-      -EventRepository repository
-      -Map~String,Event~ events
-      +createEvent(...)
-      +listSortedByTime() List~Event~
-      +listEventsForUser(email) List~Event~
-      +joinEvent(id,email) boolean
-      +cancelParticipation(id,email) boolean
-      +listOngoing() List~Event~
-      +listPast() List~Event~
-      +statusFor(Event) String
-      +load()
-      +save()
-    }
-    class EventRepository {
-      -Path filePath
-      +loadAll() List~Event~
-      +saveAll(Collection~Event~)
-    }
-    class Event {
-      -String id
-      -String name
-      -String address
-      -Category category
-      -LocalDateTime time
-      -String description
-      -String city
-      -Set~String~ participants
-      +addParticipant(email)
-      +removeParticipant(email)
-    }
-    class User {
-      -String name
-      -String email
-      -String city
-      -String phone
-    }
-    enum Category {
-      FESTA
-      ESPORTES
-      SHOW
-      TEATRO
-      FEIRA
-      PALESTRA
-      ENCONTRO
-      OUTROS
-    }
+direction LR
+
+class Main
+Main --> MenuController
+MenuController --> EventService
+MenuController --> UserService
+EventService --> EventRepository
+EventService --> Event
+MenuController --> Event
+MenuController --> User
+EventRepository --> Event
+Event --> Category
+
+class MenuController{
+  -EventService eventService
+  -UserService userService
+  +start()
+}
+
+class EventService{
+  -EventRepository repository
+  -Map\<String, Event> events
+  +createEvent(name, address, category, time, description, city) Event
+  +listSortedByTime() List\<Event>
+  +listEventsForUser(email) List\<Event>
+  +joinEvent(id, email) boolean
+  +cancelParticipation(id, email) boolean
+  +listOngoing() List\<Event>
+  +listPast() List\<Event>
+  +statusFor(e: Event) String
+  +load()
+  +save()
+}
+
+class EventRepository{
+  -Path filePath
+  +loadAll() List\<Event>
+  +saveAll(events: Collection\<Event>)
+}
+
+class Event{
+  -String id
+  -String name
+  -String address
+  -Category category
+  -LocalDateTime time
+  -String description
+  -String city
+  -Set\<String> participants
+  +addParticipant(email)
+  +removeParticipant(email)
+}
+
+class User{
+  -String name
+  -String email
+  -String city
+  -String phone
+}
+
+class Category{
+  <<enumeration>>
+  FESTA
+  ESPORTES
+  SHOW
+  TEATRO
+  FEIRA
+  PALESTRA
+  ENCONTRO
+  OUTROS
+}
 ```
 
 ## Extensões sugeridas
